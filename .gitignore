@@ -221,3 +221,25 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Aashraya runtime, frontend and private local artifacts
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+*.gguf
+*.safetensors
+*.sqlite3
+.local/
+test-results/
+playwright-report/
+staticfiles/
+
+backend/fixtures/nepal-geography/
