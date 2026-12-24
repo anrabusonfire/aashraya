@@ -1,0 +1,1510 @@
+openapi: 3.0.3
+info:
+  title: Aashraya API
+  version: 1.0.0
+  description: Session-cookie REST API. Same-origin browser requests; CSRF required
+    for every mutation, including anonymous signup/login. No profile or bookmarks
+    stored in browser persistence.
+servers:
+- url: /api/v1
+paths:
+  /health/:
+    get:
+      operationId: get_health
+      description: ''
+      security: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Unauthenticated, CSRF failure or forbidden
+        '429':
+          description: Rate limit exceeded
+  /auth/csrf/:
+    get:
+      operationId: get_auth_csrf
+      description: ''
+      security: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Csrf'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Unauthenticated, CSRF failure or forbidden
+        '429':
+          description: Rate limit exceeded
+  /auth/signup/:
+    post:
+      operationId: post_auth_signup
+      description: ''
+      security: []
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Unauthenticated, CSRF failure or forbidden
+        '429':
+          description: Rate limit exceeded
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Fetch /auth/csrf/ first; token is rotated at login/signup.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Signup'
+  /auth/login/:
+    post:
+      operationId: post_auth_login
+      description: ''
+      security: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Unauthenticated, CSRF failure or forbidden
+        '429':
+          description: Rate limit exceeded
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Fetch /auth/csrf/ first; token is rotated at login/signup.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+  /auth/logout/:
+    post:
+      operationId: post_auth_logout
+      description: ''
+      security:
+      - session: []
+      responses:
+        '204':
+          description: Success
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Unauthenticated, CSRF failure or forbidden
+        '429':
+          description: Rate limit exceeded
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Fetch /auth/csrf/ first; token is rotated at login/signup.
+  /auth/me/:
+    get:
+      operationId: get_auth_me
+      description: ''
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Unauthenticated, CSRF failure or forbidden
+        '429':
+          description: Rate limit exceeded
+  /profile/:
+    get:
+      operationId: get_profile
+      description: ''
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Unauthenticated, CSRF failure or forbidden
+        '429':
+          description: Rate limit exceeded
+    patch:
+      operationId: patch_profile
+      description: ''
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Unauthenticated, CSRF failure or forbidden
+        '429':
+          description: Rate limit exceeded
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Fetch /auth/csrf/ first; token is rotated at login/signup.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfilePatch'
+  /profile/complete/:
+    post:
+      operationId: post_profile_complete
+      description: Requires a consistent province and district; optional sensitive
+        fields may be empty.
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Unauthenticated, CSRF failure or forbidden
+        '429':
+          description: Rate limit exceeded
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Fetch /auth/csrf/ first; token is rotated at login/signup.
+  /profile/preferences/:
+    patch:
+      operationId: patch_profile_preferences
+      description: ''
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Unauthenticated, CSRF failure or forbidden
+        '429':
+          description: Rate limit exceeded
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Fetch /auth/csrf/ first; token is rotated at login/signup.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Preference'
+  /account/:
+    delete:
+      operationId: delete_account
+      description: ''
+      security:
+      - session: []
+      responses:
+        '204':
+          description: Success
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Unauthenticated, CSRF failure or forbidden
+        '429':
+          description: Rate limit exceeded
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Fetch /auth/csrf/ first; token is rotated at login/signup.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteAccount'
+  /reference/:
+    get:
+      operationId: get_reference
+      description: Consolidated localized vocabulary and cascading geography reference
+        data.
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reference'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Unauthenticated, CSRF failure or forbidden
+        '429':
+          description: Rate limit exceeded
+      parameters:
+      - name: lang
+        in: query
+        schema:
+          type: string
+          enum:
+          - en
+          - ne
+        description: Defaults to account preference.
+  /schemes/:
+    get:
+      operationId: get_schemes
+      description: Current published revisions. Default excludes unavailable states.
+        Demo records require explicit server DEMO_MODE.
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Unauthenticated, CSRF failure or forbidden
+        '429':
+          description: Rate limit exceeded
+      parameters:
+      - name: lang
+        in: query
+        schema:
+          type: string
+          enum:
+          - en
+          - ne
+        description: Defaults to account preference.
+      - name: q
+        in: query
+        schema:
+          type: string
+        description: Bilingual substring search.
+      - name: category
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: government_level
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: target_group
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: occupation
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: amount_type
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: geography_level
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: status
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: sort
+        in: query
+        schema:
+          type: string
+        description: latest (default) or relevance.
+      - name: province_id
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: district_id
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: local_level_id
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: ward_id
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: page_size
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: include_unavailable
+        in: query
+        schema: &id001
+          type: boolean
+      - name: recommended_only
+        in: query
+        schema: *id001
+  /schemes/recommended/:
+    get:
+      operationId: get_schemes_recommended
+      description: At least one matching profile dimension. Internal capped rank,
+        no eligibility assessment.
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Unauthenticated, CSRF failure or forbidden
+        '429':
+          description: Rate limit exceeded
+      parameters:
+      - name: lang
+        in: query
+        schema:
+          type: string
+          enum:
+          - en
+          - ne
+        description: Defaults to account preference.
+      - name: q
+        in: query
+        schema:
+          type: string
+        description: Bilingual substring search.
+      - name: category
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: government_level
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: target_group
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: occupation
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: amount_type
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: geography_level
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: status
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: sort
+        in: query
+        schema:
+          type: string
+        description: latest (default) or relevance.
+      - name: province_id
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: district_id
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: local_level_id
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: ward_id
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: page_size
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: include_unavailable
+        in: query
+        schema: *id001
+      - name: recommended_only
+        in: query
+        schema: *id001
+  /schemes/{id}/:
+    get:
+      operationId: get_schemes_id
+      description: Full details reused for quick preview. Closed records remain accessible;
+        drafts are hidden.
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SchemeDetail'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Unauthenticated, CSRF failure or forbidden
+        '429':
+          description: Rate limit exceeded
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: lang
+        in: query
+        schema:
+          type: string
+          enum:
+          - en
+          - ne
+        description: Defaults to account preference.
+  /saved/:
+    get:
+      operationId: get_saved
+      description: Owner bookmarks, newest first, including closed/expired records.
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Unauthenticated, CSRF failure or forbidden
+        '429':
+          description: Rate limit exceeded
+      parameters:
+      - name: lang
+        in: query
+        schema:
+          type: string
+          enum:
+          - en
+          - ne
+        description: Defaults to account preference.
+      - name: q
+        in: query
+        schema:
+          type: string
+        description: Bilingual substring search.
+      - name: category
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: government_level
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: target_group
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: occupation
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: amount_type
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: geography_level
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: status
+        in: query
+        schema:
+          type: string
+        description: Comma-separated codes; OR within dimensions, AND across dimensions.
+      - name: sort
+        in: query
+        schema:
+          type: string
+        description: latest (default) or relevance.
+      - name: province_id
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: district_id
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: local_level_id
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: ward_id
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: page_size
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: include_unavailable
+        in: query
+        schema: *id001
+      - name: recommended_only
+        in: query
+        schema: *id001
+  /bookmarks/{id}/:
+    put:
+      operationId: put_bookmarks_id
+      description: Idempotent save, current owner only.
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Saved'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Unauthenticated, CSRF failure or forbidden
+        '429':
+          description: Rate limit exceeded
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Fetch /auth/csrf/ first; token is rotated at login/signup.
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    delete:
+      operationId: delete_bookmarks_id
+      description: Idempotent removal, current owner only.
+      security:
+      - session: []
+      responses:
+        '204':
+          description: Success
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Unauthenticated, CSRF failure or forbidden
+        '429':
+          description: Rate limit exceeded
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Fetch /auth/csrf/ first; token is rotated at login/signup.
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+components:
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: sessionid
+  schemas:
+    Error:
+      description: Field error map, detail object, or array of validation messages.
+        UI localizes generic failure messages.
+      oneOf:
+      - type: object
+        additionalProperties: {}
+      - type: array
+        items:
+          type: string
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        full_name:
+          type: string
+        preferred_language:
+          type: string
+          enum:
+          - en
+          - ne
+        onboarding_completed: *id001
+        saved_count:
+          type: integer
+        demo_mode: *id001
+      required:
+      - id
+      - email
+      - full_name
+      - preferred_language
+      - onboarding_completed
+      - saved_count
+      - demo_mode
+    Signup:
+      type: object
+      properties:
+        full_name:
+          type: string
+          maxLength: 150
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 10
+          writeOnly: true
+        password_confirm:
+          type: string
+          writeOnly: true
+        preferred_language:
+          type: string
+          enum:
+          - en
+          - ne
+          default: en
+      required:
+      - full_name
+      - email
+      - password
+      - password_confirm
+    Login:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - email
+      - password
+    Term:
+      type: object
+      properties:
+        id:
+          type: integer
+        code:
+          type: string
+        label:
+          type: string
+        parent_path:
+          type: string
+          nullable: true
+        full_path:
+          type: string
+      required:
+      - id
+      - code
+      - label
+      - parent_path
+      - full_path
+    Place:
+      type: object
+      properties:
+        id:
+          type: integer
+        label:
+          type: string
+        code:
+          type: string
+        province_id:
+          type: integer
+        district_id:
+          type: integer
+        local_level_id:
+          type: integer
+        type:
+          type: string
+      required:
+      - id
+      - label
+    Profile:
+      type: object
+      properties:
+        full_name: &id002
+          type: string
+          maxLength: 150
+        date_of_birth:
+          type: string
+          nullable: true
+          format: date
+          readOnly: true
+        date_of_birth_bs: &id003
+          type: string
+          nullable: true
+          description: Bikram Sambat YYYY-MM-DD. Required when saving a profile without
+            an existing date of birth; invalid and future dates rejected.
+        province_id: &id004
+          type: integer
+          nullable: true
+        district_id: &id005
+          type: integer
+          nullable: true
+        local_level_id: &id006
+          type: integer
+          nullable: true
+        ward_id: &id007
+          type: integer
+          nullable: true
+        occupations: &id008
+          type: array
+          items:
+            type: string
+        target_groups: &id009
+          type: array
+          items:
+            type: string
+        sensitive_consent: *id001
+        onboarding_completed_at:
+          type: string
+          nullable: true
+          format: date-time
+          readOnly: true
+      required:
+      - full_name
+      - date_of_birth
+      - date_of_birth_bs
+      - province_id
+      - district_id
+      - local_level_id
+      - ward_id
+      - occupations
+      - target_groups
+      - sensitive_consent
+      - onboarding_completed_at
+      additionalProperties: false
+    ProfilePatch:
+      type: object
+      properties:
+        full_name: *id002
+        date_of_birth_bs: *id003
+        province_id: *id004
+        district_id: *id005
+        local_level_id: *id006
+        ward_id: *id007
+        occupations: *id008
+        target_groups: *id009
+        sensitive_consent: *id001
+      required: []
+      additionalProperties: false
+    Preference:
+      type: object
+      properties:
+        preferred_language:
+          type: string
+          enum:
+          - en
+          - ne
+      required:
+      - preferred_language
+    DeleteAccount:
+      type: object
+      properties:
+        password:
+          type: string
+          writeOnly: true
+        confirmation:
+          type: string
+          enum:
+          - DELETE
+      required:
+      - password
+      - confirmation
+    Reference:
+      type: object
+      properties:
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/Term'
+        occupations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Term'
+        target_groups:
+          type: array
+          items:
+            $ref: '#/components/schemas/Term'
+        provinces:
+          type: array
+          items:
+            $ref: '#/components/schemas/Place'
+        districts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Place'
+        local_levels:
+          type: array
+          items:
+            $ref: '#/components/schemas/Place'
+        wards:
+          type: array
+          items:
+            $ref: '#/components/schemas/Place'
+        benefit_types:
+          type: array
+          items:
+            type: object
+            properties:
+              code:
+                type: string
+              label:
+                type: string
+            required:
+            - code
+            - label
+        geography_limited: *id001
+      required:
+      - categories
+      - occupations
+      - target_groups
+      - provinces
+      - districts
+      - local_levels
+      - wards
+      - benefit_types
+      - geography_limited
+    Source:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        document_title:
+          type: string
+        source_page_url:
+          type: string
+          nullable: true
+          format: uri
+        direct_document_url:
+          type: string
+          nullable: true
+          format: uri
+        official_reference:
+          type: string
+          nullable: true
+        document_type:
+          type: string
+        publication_date_raw:
+          type: string
+        source_status:
+          type: string
+          enum:
+          - available
+          - unavailable
+          - removed
+          - unknown
+        reviewed: *id001
+        relationship_type:
+          type: string
+        is_primary_source: *id001
+        evidence:
+          type: array
+          items:
+            type: string
+      required:
+      - id
+      - document_title
+      - source_page_url
+      - direct_document_url
+      - official_reference
+      - document_type
+      - publication_date_raw
+      - source_status
+      - reviewed
+      - relationship_type
+      - is_primary_source
+      - evidence
+    Coverage:
+      type: object
+      properties:
+        scope_level:
+          type: string
+          enum:
+          - nationwide
+          - province_level
+          - district_level
+          - local_level
+          - ward_level
+        label:
+          type: string
+        province_id:
+          type: integer
+          nullable: true
+        district_id:
+          type: integer
+          nullable: true
+        local_level_id:
+          type: integer
+          nullable: true
+        ward_id:
+          type: integer
+          nullable: true
+      required:
+      - scope_level
+      - label
+      - province_id
+      - district_id
+      - local_level_id
+      - ward_id
+    Scheme:
+      type: object
+      properties:
+        id: &id010
+          type: string
+          format: uuid
+        slug: &id011
+          type: string
+        version_number: &id012
+          type: integer
+        is_demo: *id001
+        language: &id013
+          type: string
+          enum:
+          - en
+          - ne
+        scheme_name: &id014
+          type: string
+        description: &id015
+          type: string
+        benefit: &id016
+          type: string
+        issuing_authority: &id017
+          type: string
+        categories: &id018
+          type: array
+          items:
+            $ref: '#/components/schemas/Term'
+        occupations: &id019
+          type: array
+          items:
+            $ref: '#/components/schemas/Term'
+        target_groups: &id020
+          type: array
+          items:
+            $ref: '#/components/schemas/Term'
+        government_level: &id021
+          type: string
+          enum:
+          - federal
+          - provincial
+          - local
+          - unknown
+        amount: &id022
+          type: object
+          properties:
+            type:
+              type: string
+              nullable: true
+              enum:
+              - beneficiary_amount
+              - no_amount
+              - loan
+              - null
+            value:
+              type: string
+              nullable: true
+              description: Exact decimal string, never a binary floating point value.
+            currency:
+              type: string
+              nullable: true
+          required:
+          - type
+          - value
+          - currency
+        benefit_frequency: &id023
+          type: string
+          nullable: true
+        frequency: &id024
+          type: integer
+          nullable: true
+        min_age: &id025
+          type: integer
+          nullable: true
+        max_age: &id026
+          type: integer
+          nullable: true
+        eligibility: &id027
+          type: array
+          items:
+            type: string
+        exclusion: &id028
+          type: array
+          items:
+            type: string
+        required_documents: &id029
+          type: array
+          items:
+            type: string
+        procedure: &id030
+          type: array
+          items:
+            type: string
+        geography: &id031
+          type: array
+          items:
+            $ref: '#/components/schemas/Coverage'
+        timing_status: &id032
+          type: string
+          enum:
+          - active
+          - unknown
+          - upcoming
+          - application_closed
+          - expired
+          - cancelled
+          - suspended
+          - superseded
+        dates: &id033
+          type: object
+          properties:
+            issue_date:
+              type: string
+              nullable: true
+              format: date
+            application_open_date:
+              type: string
+              nullable: true
+              format: date
+            application_deadline:
+              type: string
+              nullable: true
+              format: date
+            scheme_start_date:
+              type: string
+              nullable: true
+              format: date
+            scheme_expiry_date:
+              type: string
+              nullable: true
+              format: date
+            application_deadline_at:
+              type: string
+              nullable: true
+              format: date-time
+            scheme_expiry_at:
+              type: string
+              nullable: true
+              format: date-time
+          required:
+          - issue_date
+          - application_open_date
+          - application_deadline
+          - scheme_start_date
+          - scheme_expiry_date
+          - application_deadline_at
+          - scheme_expiry_at
+        date_originals: &id034
+          type: object
+          properties:
+            issue_date:
+              type: string
+            opening_date:
+              type: string
+            deadline:
+              type: string
+            start_date:
+              type: string
+            expiry_date:
+              type: string
+          required:
+          - issue_date
+          - opening_date
+          - deadline
+          - start_date
+          - expiry_date
+        deadline_type: &id035
+          type: string
+          enum:
+          - fixed
+          - relative
+          - rolling
+          - multiple
+          - unspecified
+        sources: &id036
+          type: array
+          items:
+            $ref: '#/components/schemas/Source'
+        is_saved: *id001
+        recommendation_reasons: &id037
+          type: array
+          items:
+            type: string
+            enum:
+            - geography
+            - occupation
+            - target_group
+            - age
+      required:
+      - id
+      - slug
+      - version_number
+      - is_demo
+      - language
+      - scheme_name
+      - description
+      - benefit
+      - issuing_authority
+      - categories
+      - occupations
+      - target_groups
+      - government_level
+      - amount
+      - benefit_frequency
+      - frequency
+      - min_age
+      - max_age
+      - eligibility
+      - exclusion
+      - required_documents
+      - procedure
+      - geography
+      - timing_status
+      - dates
+      - date_originals
+      - deadline_type
+      - sources
+      - is_saved
+      - recommendation_reasons
+    SchemeDetail:
+      type: object
+      properties:
+        id: *id010
+        slug: *id011
+        version_number: *id012
+        is_demo: *id001
+        language: *id013
+        scheme_name: *id014
+        description: *id015
+        benefit: *id016
+        issuing_authority: *id017
+        categories: *id018
+        occupations: *id019
+        target_groups: *id020
+        government_level: *id021
+        amount: *id022
+        benefit_frequency: *id023
+        frequency: *id024
+        min_age: *id025
+        max_age: *id026
+        eligibility: *id027
+        exclusion: *id028
+        required_documents: *id029
+        procedure: *id030
+        geography: *id031
+        timing_status: *id032
+        dates: *id033
+        date_originals: *id034
+        deadline_type: *id035
+        sources: *id036
+        is_saved: *id001
+        recommendation_reasons: *id037
+        history:
+          type: array
+          items:
+            type: object
+            properties:
+              version_number:
+                type: integer
+              created_at:
+                type: string
+                format: date-time
+              is_current: *id001
+            required:
+            - version_number
+            - created_at
+            - is_current
+      required:
+      - id
+      - slug
+      - version_number
+      - is_demo
+      - language
+      - scheme_name
+      - description
+      - benefit
+      - issuing_authority
+      - categories
+      - occupations
+      - target_groups
+      - government_level
+      - amount
+      - benefit_frequency
+      - frequency
+      - min_age
+      - max_age
+      - eligibility
+      - exclusion
+      - required_documents
+      - procedure
+      - geography
+      - timing_status
+      - dates
+      - date_originals
+      - deadline_type
+      - sources
+      - is_saved
+      - recommendation_reasons
+      - history
+    Page:
+      type: object
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Scheme'
+      required:
+      - count
+      - page
+      - page_size
+      - results
+    Csrf:
+      type: object
+      properties:
+        csrf_token:
+          type: string
+      required:
+      - csrf_token
+    Health:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - ok
+        database:
+          type: string
+          enum:
+          - postgresql
+      required:
+      - status
+      - database
+    Saved:
+      type: object
+      properties:
+        is_saved: *id001
+      required:
+      - is_saved

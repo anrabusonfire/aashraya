@@ -1,0 +1,6 @@
+{% extends "admin/delete_selected_confirmation.html" %}
+{% block content %}
+<div class="module"><h2>What deletion does</h2>
+<p>The selected entries will be removed from active management. Websites stop crawling; schemes disappear from the catalogue and saved-scheme results. Original documents, crawl logs and revision history remain stored for provenance. Related records are not erased.</p></div>
+{{ block.super }}
+{% endblock %}

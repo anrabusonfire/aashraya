@@ -1,0 +1,16 @@
+{% extends "admin/index.html" %}
+{% block content %}
+<div class="module">
+  <h2>Manage Aashraya</h2>
+  <p>Use websites to configure notice collection, and schemes to manage the catalogue shown in the app.</p>
+  <ul>
+    {% if perms.core.view_sourcewebsite %}<li><a href="{% url 'admin:core_sourcewebsite_changelist' %}">Manage websites</a>{% if perms.core.add_sourcewebsite %} · <a href="{% url 'admin:core_sourcewebsite_add' %}">Add website</a>{% endif %}</li>{% endif %}
+    {% if perms.core.view_scheme %}<li><a href="{% url 'admin:core_scheme_changelist' %}">Manage schemes</a>{% if perms.core.add_scheme %} · <a href="{% url 'admin:core_scheme_add' %}">Add scheme</a>{% endif %}</li>{% endif %}
+    {% if perms.scraper.view_crawlrun %}<li><a href="{% url 'admin:scraper_crawlrun_changelist' %}">Crawl history</a></li>{% endif %}
+    {% if perms.scraper.view_job %}<li><a href="{% url 'admin:scraper_job_changelist' %}">Crawler jobs and errors</a></li>{% endif %}
+    {% if perms.scraper.view_schemeextraction %}<li><a href="{% url 'admin:scraper_schemeextraction_changelist' %}">Qwen scheme extraction results and drafts</a></li>{% endif %}
+  </ul>
+  <p>Deleting a website stops crawling and removes it from the active list. Deleting a scheme removes it from the app. History and source evidence are retained.</p>
+</div>
+{{ block.super }}
+{% endblock %}

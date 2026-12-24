@@ -1,0 +1,4 @@
+#website-setup { max-width: 850px; }
+#website-setup .setup-state { text-transform: capitalize; }
+#website-setup .setup-sections { border-left: 3px solid var(--primary); padding-left: 14px; }
+#website-setup-details { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 650px; overflow: auto; max-width: 1000px; }

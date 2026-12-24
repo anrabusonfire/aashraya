@@ -1,0 +1,429 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Aashraya welfare scheme record — English",
+  "description": "Original finalized 21-field extraction schema, with English keys and English values. Each item in the model's english output array follows this schema.",
+  "type": "object",
+  "properties": {
+    "is_scheme": {
+      "type": "boolean",
+      "default": false
+    },
+    "scheme_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "category": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "education",
+          "health",
+          "agriculture",
+          "livestock",
+          "fisheries",
+          "employment",
+          "skill_development",
+          "entrepreneurship",
+          "social_security",
+          "loan",
+          "transportation",
+          "accessibility",
+          "women_empowerment",
+          "vaccinization",
+          "disaster_relief",
+          "rehabilitation",
+          "environment",
+          "technology",
+          "research_innovation",
+          "sports",
+          "arts_culture",
+          "community_development",
+          "urban_development",
+          "others"
+        ]
+      },
+      "default": [],
+      "description": "Select all applicable categories.",
+      "uniqueItems": true
+    },
+    "target_group": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "disability",
+          "disability.physical_disability",
+          "disability.physical_disability.mobility_impairment",
+          "disability.physical_disability.limb_loss",
+          "disability.physical_disability.paralysis",
+          "disability.physical_disability.short_stature",
+          "disability.visual_impairment",
+          "disability.visual_impairment.blind",
+          "disability.visual_impairment.low_vision",
+          "disability.visual_impairment.total_absence_of_sight",
+          "disability.hearing_impairment",
+          "disability.hearing_impairment.deaf",
+          "disability.hearing_impairment.hard_of_hearing",
+          "disability.deaf_blindness",
+          "disability.speech_language_disability",
+          "disability.psychosocial_disability",
+          "disability.autism",
+          "disability.multiple_disabilities",
+          "disability.others",
+          "age_based",
+          "age_based.child",
+          "age_based.adolescent",
+          "age_based.adult",
+          "age_based.senior_citizen",
+          "gender",
+          "gender.male",
+          "gender.female",
+          "gender.others",
+          "social_community",
+          "social_community.dalit",
+          "social_community.indigenous_janajati",
+          "social_community.madhesi",
+          "social_community.tharu",
+          "social_community.muslim",
+          "social_community.khas_arya",
+          "social_community.thakuri",
+          "social_community.sanyasi_dashnami",
+          "social_community.others",
+          "employment_status",
+          "employment_status.unemployed",
+          "employment_status.employed",
+          "employment_status.self_employed",
+          "employment_status.daily_wage_worker",
+          "employment_status.seasonal_worker",
+          "employment_status.contract_worker",
+          "employment_status.retired",
+          "employment_status.others",
+          "family_status",
+          "family_status.married",
+          "family_status.unmarried",
+          "family_status.single_woman",
+          "family_status.widow",
+          "family_status.widower",
+          "family_status.divorced",
+          "family_status.single_parent",
+          "family_status.orphan",
+          "family_status.abandoned_child",
+          "family_status.others",
+          "maternal_status",
+          "maternal_status.pregnant_women",
+          "maternal_status.abortion_seeker",
+          "maternal_status.lactating_mothers",
+          "maternal_status.postpartum_women",
+          "maternal_status.women_of_reproductive_age",
+          "maternal_status.infertility_affected",
+          "maternal_status.others",
+          "health_condition",
+          "disaster_affected",
+          "disaster_affected.earthquake_affected",
+          "disaster_affected.flood_affected",
+          "disaster_affected.landslide_affected",
+          "disaster_affected.fire_affected",
+          "disaster_affected.epidemic_affected",
+          "others"
+        ]
+      },
+      "default": [],
+      "description": "Hierarchical identifiers; select the most specific supported path.",
+      "uniqueItems": true
+    },
+    "occupation": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "student",
+          "student.school_education",
+          "student.technical_vocational_education",
+          "student.higher_education",
+          "student.higher_education.undergraduate",
+          "student.higher_education.postgraduate",
+          "student.higher_education.masters",
+          "student.higher_education.mphil",
+          "student.higher_education.doctoral",
+          "student.higher_education.postdoctoral",
+          "student.higher_education.research_scholar",
+          "agriculture",
+          "teacher",
+          "healthcare",
+          "engineer",
+          "business",
+          "skilled_trades_crafts",
+          "labour",
+          "finance",
+          "public_service",
+          "law_justice",
+          "tourism",
+          "transport_logistics",
+          "arts_media_culture",
+          "sports"
+        ]
+      },
+      "default": [],
+      "description": "Hierarchical occupation and student-level identifiers.",
+      "uniqueItems": true
+    },
+    "min_age": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "default": null,
+      "description": "Explicit minimum age in completed years."
+    },
+    "max_age": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "default": null,
+      "description": "Explicit maximum age in completed years."
+    },
+    "amount": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "beneficiary_amount",
+            "no_amount",
+            "loan",
+            null
+          ],
+          "default": null
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "additionalProperties": false,
+      "default": {
+        "type": null,
+        "value": null
+      }
+    },
+    "benefit": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "benefit_frequency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "one_time",
+        "daily",
+        "weekly",
+        "fortnightly",
+        "monthly",
+        "quarterly",
+        "half_yearly",
+        "annually",
+        "others",
+        null
+      ],
+      "default": null
+    },
+    "required_documents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "frequency": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "default": null,
+      "description": "Number of intended beneficiaries or available seats, not the payment interval."
+    },
+    "eligibility": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "exclusion": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "geography": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "nationwide",
+              "province_level",
+              "district_level",
+              "local_level",
+              "ward_level"
+            ]
+          },
+          "province": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "koshi",
+              "madhesh",
+              "bagmati",
+              "gandaki",
+              "lumbini",
+              "karnali",
+              "sudurpashchim",
+              null
+            ],
+            "default": null
+          },
+          "district": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "local_level_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "metropolitan_city",
+              "sub_metropolitan_city",
+              "municipality",
+              "rural_municipality",
+              null
+            ],
+            "default": null
+          },
+          "local_level_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "ward_number": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "level",
+          "province",
+          "district",
+          "local_level_type",
+          "local_level_name",
+          "ward_number"
+        ],
+        "additionalProperties": false
+      },
+      "default": []
+    },
+    "issue_body": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "issue_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Preserve the stated calendar."
+    },
+    "dead_line": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Preserve the stated application deadline or relative period."
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "procedure": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Exact excerpts in the original source language; never translate evidence."
+    }
+  },
+  "required": [
+    "is_scheme",
+    "scheme_name",
+    "category",
+    "target_group",
+    "occupation",
+    "min_age",
+    "max_age",
+    "amount",
+    "benefit",
+    "benefit_frequency",
+    "required_documents",
+    "frequency",
+    "eligibility",
+    "exclusion",
+    "geography",
+    "issue_body",
+    "issue_date",
+    "dead_line",
+    "description",
+    "procedure",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

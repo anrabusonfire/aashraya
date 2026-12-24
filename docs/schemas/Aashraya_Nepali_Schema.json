@@ -1,0 +1,429 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Aashraya welfare scheme record — Nepali",
+  "description": "Original finalized 21-field extraction schema, with English keys and Nepali values. Each item in the model's nepali output array follows this schema.",
+  "type": "object",
+  "properties": {
+    "is_scheme": {
+      "type": "boolean",
+      "default": false
+    },
+    "scheme_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "category": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "शिक्षा",
+          "स्वास्थ्य",
+          "कृषि",
+          "पशुपालन",
+          "मत्स्यपालन",
+          "रोजगारी",
+          "सीप_विकास",
+          "उद्यमशीलता",
+          "सामाजिक_सुरक्षा",
+          "कर्जा",
+          "यातायात",
+          "पहुँचयोग्यता",
+          "महिला_सशक्तीकरण",
+          "खोप",
+          "विपद्_राहत",
+          "पुनर्स्थापना",
+          "वातावरण",
+          "प्रविधि",
+          "अनुसन्धान_तथा_नवप्रवर्तन",
+          "खेलकुद",
+          "कला_तथा_संस्कृति",
+          "सामुदायिक_विकास",
+          "सहरी_विकास",
+          "अन्य"
+        ]
+      },
+      "default": [],
+      "description": "Select all applicable categories.",
+      "uniqueItems": true
+    },
+    "target_group": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "अपाङ्गता",
+          "अपाङ्गता.शारीरिक_अपाङ्गता",
+          "अपाङ्गता.शारीरिक_अपाङ्गता.गतिशीलतासम्बन्धी_अपाङ्गता",
+          "अपाङ्गता.शारीरिक_अपाङ्गता.अङ्गविहीनता",
+          "अपाङ्गता.शारीरिक_अपाङ्गता.पक्षघात",
+          "अपाङ्गता.शारीरिक_अपाङ्गता.होचोपन",
+          "अपाङ्गता.दृष्टिसम्बन्धी_अपाङ्गता",
+          "अपाङ्गता.दृष्टिसम्बन्धी_अपाङ्गता.दृष्टिविहीनता",
+          "अपाङ्गता.दृष्टिसम्बन्धी_अपाङ्गता.न्यून_दृष्टि",
+          "अपाङ्गता.दृष्टिसम्बन्धी_अपाङ्गता.पूर्ण_दृष्टिविहीनता",
+          "अपाङ्गता.श्रवणसम्बन्धी_अपाङ्गता",
+          "अपाङ्गता.श्रवणसम्बन्धी_अपाङ्गता.बहिरापन",
+          "अपाङ्गता.श्रवणसम्बन्धी_अपाङ्गता.सुस्त_श्रवण",
+          "अपाङ्गता.श्रवण_दृष्टिविहीनता",
+          "अपाङ्गता.स्वर_तथा_बोलाइसम्बन्धी_अपाङ्गता",
+          "अपाङ्गता.मनोसामाजिक_अपाङ्गता",
+          "अपाङ्गता.अटिजम",
+          "अपाङ्गता.बहुअपाङ्गता",
+          "अपाङ्गता.अन्य",
+          "उमेरमा_आधारित",
+          "उमेरमा_आधारित.बालबालिका",
+          "उमेरमा_आधारित.किशोरकिशोरी",
+          "उमेरमा_आधारित.वयस्क",
+          "उमेरमा_आधारित.ज्येष्ठ_नागरिक",
+          "लिङ्ग",
+          "लिङ्ग.पुरुष",
+          "लिङ्ग.महिला",
+          "लिङ्ग.अन्य",
+          "सामाजिक_समुदाय",
+          "सामाजिक_समुदाय.दलित",
+          "सामाजिक_समुदाय.आदिवासी_जनजाति",
+          "सामाजिक_समुदाय.मधेसी",
+          "सामाजिक_समुदाय.थारू",
+          "सामाजिक_समुदाय.मुस्लिम",
+          "सामाजिक_समुदाय.खस_आर्य",
+          "सामाजिक_समुदाय.ठकुरी",
+          "सामाजिक_समुदाय.संन्यासी_दशनामी",
+          "सामाजिक_समुदाय.अन्य",
+          "रोजगारीको_अवस्था",
+          "रोजगारीको_अवस्था.बेरोजगार",
+          "रोजगारीको_अवस्था.रोजगार",
+          "रोजगारीको_अवस्था.स्वरोजगार",
+          "रोजगारीको_अवस्था.दैनिक_ज्यालादारी_श्रमिक",
+          "रोजगारीको_अवस्था.मौसमी_श्रमिक",
+          "रोजगारीको_अवस्था.करार_श्रमिक",
+          "रोजगारीको_अवस्था.सेवानिवृत्त",
+          "रोजगारीको_अवस्था.अन्य",
+          "पारिवारिक_अवस्था",
+          "पारिवारिक_अवस्था.विवाहित",
+          "पारिवारिक_अवस्था.अविवाहित",
+          "पारिवारिक_अवस्था.एकल_महिला",
+          "पारिवारिक_अवस्था.विधवा",
+          "पारिवारिक_अवस्था.विधुर",
+          "पारिवारिक_अवस्था.सम्बन्धविच्छेद_भएका",
+          "पारिवारिक_अवस्था.एकल_अभिभावक",
+          "पारिवारिक_अवस्था.अनाथ",
+          "पारिवारिक_अवस्था.परित्यक्त_बालबालिका",
+          "पारिवारिक_अवस्था.अन्य",
+          "मातृत्वसम्बन्धी_अवस्था",
+          "मातृत्वसम्बन्धी_अवस्था.गर्भवती_महिला",
+          "मातृत्वसम्बन्धी_अवस्था.गर्भपतन_सेवा_लिन_चाहने",
+          "मातृत्वसम्बन्धी_अवस्था.स्तनपान_गराउने_आमा",
+          "मातृत्वसम्बन्धी_अवस्था.सुत्केरी_महिला",
+          "मातृत्वसम्बन्धी_अवस्था.प्रजनन_उमेरका_महिला",
+          "मातृत्वसम्बन्धी_अवस्था.निःसन्तानताबाट_प्रभावित",
+          "मातृत्वसम्बन्धी_अवस्था.अन्य",
+          "स्वास्थ्य_अवस्था",
+          "विपद्_प्रभावित",
+          "विपद्_प्रभावित.भूकम्प_प्रभावित",
+          "विपद्_प्रभावित.बाढी_प्रभावित",
+          "विपद्_प्रभावित.पहिरो_प्रभावित",
+          "विपद्_प्रभावित.आगलागी_प्रभावित",
+          "विपद्_प्रभावित.महामारी_प्रभावित",
+          "अन्य"
+        ]
+      },
+      "default": [],
+      "description": "Hierarchical identifiers; select the most specific supported path.",
+      "uniqueItems": true
+    },
+    "occupation": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "विद्यार्थी",
+          "विद्यार्थी.विद्यालय_शिक्षा",
+          "विद्यार्थी.प्राविधिक_तथा_व्यावसायिक_शिक्षा",
+          "विद्यार्थी.उच्च_शिक्षा",
+          "विद्यार्थी.उच्च_शिक्षा.स्नातक",
+          "विद्यार्थी.उच्च_शिक्षा.स्नातकोत्तर",
+          "विद्यार्थी.उच्च_शिक्षा.स्नातकोत्तर_उपाधि",
+          "विद्यार्थी.उच्च_शिक्षा.एमफिल",
+          "विद्यार्थी.उच्च_शिक्षा.विद्यावारिधि",
+          "विद्यार्थी.उच्च_शिक्षा.विद्यावारिधिपश्चात्",
+          "विद्यार्थी.उच्च_शिक्षा.अनुसन्धानरत_विद्यार्थी",
+          "कृषि",
+          "शिक्षक",
+          "स्वास्थ्य_सेवा",
+          "इन्जिनियर",
+          "व्यवसाय",
+          "दक्ष_पेसा_तथा_हस्तकला",
+          "श्रमिक",
+          "वित्त",
+          "सार्वजनिक_सेवा",
+          "कानुन_तथा_न्याय",
+          "पर्यटन",
+          "यातायात_तथा_ढुवानी",
+          "कला_सञ्चार_तथा_संस्कृति",
+          "खेलकुद"
+        ]
+      },
+      "default": [],
+      "description": "Hierarchical occupation and student-level identifiers.",
+      "uniqueItems": true
+    },
+    "min_age": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "default": null,
+      "description": "Explicit minimum age in completed years."
+    },
+    "max_age": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "default": null,
+      "description": "Explicit maximum age in completed years."
+    },
+    "amount": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "लाभग्राही_रकम",
+            "नगदरहित_सुविधा",
+            "कर्जा",
+            null
+          ],
+          "default": null
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "additionalProperties": false,
+      "default": {
+        "type": null,
+        "value": null
+      }
+    },
+    "benefit": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "benefit_frequency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "एकपटक",
+        "दैनिक",
+        "साप्ताहिक",
+        "पाक्षिक",
+        "मासिक",
+        "त्रैमासिक",
+        "अर्धवार्षिक",
+        "वार्षिक",
+        "अन्य",
+        null
+      ],
+      "default": null
+    },
+    "required_documents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "frequency": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "default": null,
+      "description": "Number of intended beneficiaries or available seats, not the payment interval."
+    },
+    "eligibility": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "exclusion": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "geography": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "देशव्यापी",
+              "प्रदेश_स्तर",
+              "जिल्ला_स्तर",
+              "स्थानीय_तह",
+              "वडा_स्तर"
+            ]
+          },
+          "province": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "कोशी",
+              "मधेश",
+              "बागमती",
+              "गण्डकी",
+              "लुम्बिनी",
+              "कर्णाली",
+              "सुदूरपश्चिम",
+              null
+            ],
+            "default": null
+          },
+          "district": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "local_level_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "महानगरपालिका",
+              "उपमहानगरपालिका",
+              "नगरपालिका",
+              "गाउँपालिका",
+              null
+            ],
+            "default": null
+          },
+          "local_level_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "ward_number": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "level",
+          "province",
+          "district",
+          "local_level_type",
+          "local_level_name",
+          "ward_number"
+        ],
+        "additionalProperties": false
+      },
+      "default": []
+    },
+    "issue_body": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "issue_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Preserve the stated calendar."
+    },
+    "dead_line": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null,
+      "description": "Preserve the stated application deadline or relative period."
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "procedure": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Exact excerpts in the original source language; never translate evidence."
+    }
+  },
+  "required": [
+    "is_scheme",
+    "scheme_name",
+    "category",
+    "target_group",
+    "occupation",
+    "min_age",
+    "max_age",
+    "amount",
+    "benefit",
+    "benefit_frequency",
+    "required_documents",
+    "frequency",
+    "eligibility",
+    "exclusion",
+    "geography",
+    "issue_body",
+    "issue_date",
+    "dead_line",
+    "description",
+    "procedure",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

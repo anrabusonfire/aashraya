@@ -1,0 +1,6 @@
+{% extends "admin/delete_confirmation.html" %}
+{% block content %}
+<div class="module"><h2>What deletion does</h2>
+<p>This entry will be removed from active management. A website stops crawling; a scheme disappears from the catalogue and saved-scheme results. Original documents, crawl logs and revision history remain stored for provenance. This does not erase related records.</p></div>
+{{ block.super }}
+{% endblock %}
