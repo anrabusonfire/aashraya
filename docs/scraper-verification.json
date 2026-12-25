@@ -1,0 +1,88 @@
+[
+  {
+    "source": "kapilvastu",
+    "document_id": "53622ef4-cb7a-4798-8023-10a9f545d94e",
+    "source_url": "https://kapilvastumun.gov.np/content/85/notification-regarding-call-for-applications-for-national/",
+    "version_id": "187593c4-8db9-4cc7-bc24-99a226c08c9b",
+    "version_count": 3,
+    "status": "needs_review",
+    "model_approved": false,
+    "characters": 1124,
+    "devanagari_characters": 808,
+    "text_sha256": "ace0f9c118b7c3529c687a6e925eef003047261123dee9dd01478388bf8f44ca",
+    "bundle_sha256": "325c896f4f527e1ff979a4e5bb3558f63c581245a0f1cffbdc45badcde0a67fd",
+    "quality_flags": [
+      "LOCAL_PARSER_ISOLATION_REVIEW",
+      "OCR_REVIEW_REQUIRED",
+      "ROTATION_CANDIDATE_REVIEW",
+      "TABLE_LAYOUT_UNVERIFIED"
+    ],
+    "assets": [
+      {
+        "id": "ea822ca7-e3fc-4daf-b185-7a0aa3b2cd73",
+        "url": "https://kapilvastumun.gov.np/content/85/notification-regarding-call-for-applications-for-national/",
+        "final_url": "https://kapilvastumun.gov.np/content/85/notification-regarding-call-for-applications-for-national/",
+        "sha256": "5d2cb9ebaf887d06e0afd0b5c306fd21ed84b68b6fd5981ea5850bb060184d9e",
+        "status": "extracted",
+        "pages": null,
+        "block_count": 0,
+        "methods": []
+      },
+      {
+        "id": "13e83e5b-5288-4d75-bb06-05768bffb2ae",
+        "url": "https://lgwebprimarycdn.gov.np/media/pdf_upload/2026_12_23_15_18_27(1)_tprpxic.pdf",
+        "final_url": "https://lgwebprimarycdn.gov.np/media/pdf_upload/2026_12_23_15_18_27(1)_tprpxic.pdf",
+        "sha256": "2a0192d89974c0d66d09c42a3f7a4115a9ce76cffbf6bb2a9b4b2b6b865ddb51",
+        "status": "extracted",
+        "pages": 1,
+        "block_count": 14,
+        "methods": [
+          "ocr"
+        ]
+      }
+    ]
+  },
+  {
+    "source": "banganga",
+    "document_id": "e4da8dcb-97db-4b0e-82df-08978016be25",
+    "source_url": "https://bangangamun.gov.np/content/114/notice-regarding-call-for-applications-for-permanent-teacher-transfer/",
+    "version_id": "dad1936d-a2bd-48a8-9043-5126ee851483",
+    "version_count": 2,
+    "status": "needs_review",
+    "model_approved": false,
+    "characters": 2483,
+    "devanagari_characters": 1821,
+    "text_sha256": "525332f74da0b55aeaf87789c859a2b989d92650c4bc21ddb9abd5b9f9e6d203",
+    "bundle_sha256": "32255271067ea083f36d7cd7819843eec936c48796e8cd39f1c740c7476e6728",
+    "quality_flags": [
+      "LOCAL_PARSER_ISOLATION_REVIEW",
+      "OCR_REVIEW_REQUIRED",
+      "PRIVACY_REVIEW_REQUIRED",
+      "TABLE_LAYOUT_UNVERIFIED"
+    ],
+    "assets": [
+      {
+        "id": "dcb79bdc-946f-47ee-8c65-d45c38fd7ba8",
+        "url": "https://bangangamun.gov.np/content/114/notice-regarding-call-for-applications-for-permanent-teacher-transfer/",
+        "final_url": "https://bangangamun.gov.np/content/114/notice-regarding-call-for-applications-for-permanent-teacher-transfer/",
+        "sha256": "8d9993806a9bce059ea737437b83b50c38c830acc4722720f32fb802f43b22be",
+        "status": "extracted",
+        "pages": null,
+        "block_count": 0,
+        "methods": []
+      },
+      {
+        "id": "350cb878-a401-42b1-8668-c3898533fa93",
+        "url": "https://lgwebprimarycdn.gov.np/media/pdf_upload/IMG_0006_93ymryb.pdf",
+        "final_url": "https://lgwebprimarycdn.gov.np/media/pdf_upload/IMG_0006_93ymryb.pdf",
+        "sha256": "124c4b0b0925155a587cc0dd7f2676cab9a380c5710d9f6017f0f6c3f02c1d7c",
+        "status": "extracted",
+        "pages": 1,
+        "block_count": 40,
+        "methods": [
+          "ocr"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "setup_id": "a283f770-dccb-44f5-a285-88c345a4cb03",
+  "state": "active",
+  "requests": 7,
+  "checks": {
+    "discovery": {
+      "passed": true,
+      "bounded": true,
+      "verified_sections": 1
+    },
+    "access_policy": {
+      "note": "Access assessment only; this does not grant a republication license or prove OCR accuracy.",
+      "basis": "administrator_confirmation",
+      "passed": true,
+      "restrictions": [],
+      "robots_status": 404,
+      "inspected_terms": [],
+      "unreadable_terms": []
+    },
+    "accessibility": {
+      "url": "https://bangangamun.gov.np/",
+      "passed": true
+    }
+  },
+  "sections": [
+    {
+      "url": "https://bangangamun.gov.np/category/news-notice/",
+      "adapter": "mofaga_table",
+      "notices_detected": 6,
+      "pagination_verified": true,
+      "samples": [
+        {
+          "url": "https://bangangamun.gov.np/content/114/notice-regarding-call-for-applications-for-permanent-teacher-transfer/",
+          "flags": [
+            "OCR_REVIEW_REQUIRED",
+            "TABLE_LAYOUT_UNVERIFIED"
+          ],
+          "passed": true,
+          "characters": 2310,
+          "text_sha256": "6eb706f72cb219945c7d6627417f3537af1e997467dc20ceec8912f855763285",
+          "attachment_url": "https://lgwebprimarycdn.gov.np/media/pdf_upload/IMG_0006_93ymryb.pdf",
+          "document_sha256": "124c4b0b0925155a587cc0dd7f2676cab9a380c5710d9f6017f0f6c3f02c1d7c",
+          "attachment_count": 1
+        },
+        {
+          "url": "https://bangangamun.gov.np/content/113/regarding-making-the-rates-available/",
+          "flags": [],
+          "passed": true,
+          "characters": 1000,
+          "text_sha256": "4e625453f033686047fc03a3195578f6956296faa1f0e59258a03d0fdfeac878",
+          "attachment_url": "https://lgwebprimarycdn.gov.np/media/pdf_upload/%E0%A4%A6%E0%A4%B0%E0%A4%B0%E0%A5%87%E0%A4%9F%20%E0%A4%89%E0%A4%AA%E0%A4%B2%E0%A4%B5%E0%A5%8D%E0%A4%A7%20%E0%A4%97%E0%A4%B0%E0%A4%BE%E0%A4%88%E0%A4%A6%E0%A4%BF%E0%A4%A8%E0%A5%87%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A4%AE%E0%A4%BE_u0f5ssr.pdf",
+          "document_sha256": "3ab2bb4ebcdc0ddbe96912f46e64e5123200e66ad02223d7b567e744081488a5",
+          "attachment_count": 1
+        }
+      ]
+    }
+  ],
+  "limitations": "Bounded real operation: one section, two sample documents. Prior recorded administrator access review used because robots returned 404. No automated tests or paid AI calls."
+}
