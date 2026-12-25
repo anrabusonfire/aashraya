@@ -1,0 +1,34 @@
+name: Aashraya manual build checks
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_DB: aashraya
+          POSTGRES_USER: aashraya
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U aashraya"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DJANGO_DEBUG: 'true'
+      DEMO_MODE: 'false'
+      SCRAPER_ENABLED: 'false'
+      SCRAPER_AUTOSTART: 'false'
+      QWEN_ENABLED: 'false'
+      DATABASE_URL: postgresql://aashraya:ci-only-password@localhost:5432/aashraya
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.14'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: pip install -r backend/requirements.txt
+      - run: python backend/manage.py makemigrations --check --dry-run
+      - run: python backend/manage.py migrate && python backend/manage.py seed_taxonomy && python backend/manage.py seed_geography
+      - run: npm ci && npm run build
+        working-directory: frontend

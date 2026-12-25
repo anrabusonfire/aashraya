@@ -1,0 +1,113 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-aashraya}
+      POSTGRES_USER: ${POSTGRES_USER:-aashraya}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and set a password}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  backend:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.backend
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-aashraya}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-aashraya}
+      SCRAPER_ARCHIVE_ROOT: /data/scraper
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh", "-c", "python backend/manage.py migrate --noinput && python backend/manage.py collectstatic --noinput && waitress-serve --listen=0.0.0.0:8000 --trusted-proxy='*' --trusted-proxy-headers=x-forwarded-proto config.wsgi:application"]
+    volumes:
+      - staticfiles:/app/staticfiles
+      - scraper_archive:/data/scraper:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  web:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.frontend
+    ports: ["127.0.0.1:8080:80"]
+    depends_on: [backend]
+    volumes:
+      - staticfiles:/staticfiles:ro
+  scraper-scheduler:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.scraper
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-aashraya}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-aashraya}
+    command: [python, backend/manage.py, scraper_intake]
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+  scraper-fetch-worker:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.scraper
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-aashraya}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-aashraya}
+      SCRAPER_ARCHIVE_ROOT: /data/scraper
+    command: [python, backend/manage.py, scraper_worker, --queue, fetch]
+    volumes: [scraper_archive:/data/scraper]
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1
+  scraper-extract-worker:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.scraper
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-aashraya}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-aashraya}
+      SCRAPER_ARCHIVE_ROOT: /data/scraper
+      SCRAPER_IPC_ROOT: /ipc
+      SCRAPER_PARSER_MODE: ipc
+    command: [python, backend/manage.py, scraper_worker, --queue, extract]
+    volumes: [scraper_archive:/data/scraper:ro, scraper_ipc:/ipc]
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1
+  scraper-offline-parser:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.scraper
+    # No database secrets or network access in the process parsing untrusted bytes.
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      SCRAPER_ARCHIVE_ROOT: /data/scraper
+      SCRAPER_IPC_ROOT: /ipc
+      OMP_THREAD_LIMIT: '1'
+    command: [python, -m, scraper.extractors.offline_worker]
+    volumes: [scraper_archive:/data/scraper:ro, scraper_ipc:/ipc]
+    tmpfs: ["/tmp:size=512m,mode=1777"]
+    mem_limit: 1536m
+    cpus: 1
+    pids_limit: 64
+    restart: unless-stopped
+volumes:
+  pgdata:
+  staticfiles:
+  scraper_archive:
+  scraper_ipc:
