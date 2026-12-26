@@ -88,14 +88,36 @@ class AreaFields(models.Model):
 
 
 class Profile(AreaFields):
+    GENDER_CHOICES=[('male','Male'),('female','Female'),('other','Other'),('prefer_not_to_say','Prefer not to say')]
+    CITIZENSHIP_CHOICES=[('nepali_citizen','Nepali citizen'),('naturalized','Naturalized citizen'),('foreign','Foreign national'),('not_stated','Not stated')]
+    MARITAL_CHOICES=[('unmarried','Unmarried'),('married','Married'),('widowed','Widowed'),('divorced','Divorced'),('judicially_separated','Judicially separated'),('not_stated','Not stated')]
+    EDUCATION_CHOICES=[('below_see','Below SEE'),('see','SEE'),('plus2','+2'),('bachelors','Bachelor\'s'),('masters','Master\'s'),('other','Other'),('not_stated','Not stated')]
+    EMPLOYMENT_CHOICES=[('employed','Employed'),('unemployed','Unemployed'),('self_employed','Self-employed'),('retired','Retired'),('student','Student'),('not_stated','Not stated')]
+
     user = models.OneToOneField(User,primary_key=True,on_delete=models.CASCADE,related_name='profile')
     date_of_birth = models.DateField(null=True,blank=True)
     birth_year = models.PositiveSmallIntegerField(null=True,blank=True)
     occupations = models.ManyToManyField(Term,related_name='occupation_profiles',blank=True)
     target_groups = models.ManyToManyField(Term,related_name='target_profiles',blank=True)
     sensitive_consent = models.BooleanField(default=False)
+    eligibility_consent = models.BooleanField(default=False,help_text='Consent to use sensitive demographic data for eligibility matching.')
     onboarding_completed_at = models.DateTimeField(null=True,blank=True)
     updated_at = models.DateTimeField(auto_now=True)
+    # Extended eligibility fields (all nullable — existing onboarding unaffected)
+    gender = models.CharField(max_length=30,choices=GENDER_CHOICES,null=True,blank=True)
+    citizenship_status = models.CharField(max_length=30,choices=CITIZENSHIP_CHOICES,null=True,blank=True)
+    is_dalit_community = models.BooleanField(null=True,blank=True)
+    is_former_karnali_district = models.BooleanField(null=True,blank=True)
+    marital_status = models.CharField(max_length=30,choices=MARITAL_CHOICES,null=True,blank=True)
+    disability_status = models.BooleanField(null=True,blank=True)
+    disability_category = models.CharField(max_length=100,null=True,blank=True)
+    education_level = models.CharField(max_length=30,choices=EDUCATION_CHOICES,null=True,blank=True)
+    current_education_status = models.CharField(max_length=100,null=True,blank=True)
+    institution_type = models.CharField(max_length=100,null=True,blank=True)
+    is_currently_studying = models.BooleanField(null=True,blank=True)
+    employment_status = models.CharField(max_length=30,choices=EMPLOYMENT_CHOICES,null=True,blank=True)
+    household_income_range = models.CharField(max_length=50,null=True,blank=True)
+    owns_agricultural_land = models.BooleanField(null=True,blank=True)
     class Meta:
         constraints=[models.CheckConstraint(condition=Q(date_of_birth__isnull=True)|Q(birth_year__isnull=True),name='one_birth_input')]
 

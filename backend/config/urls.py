@@ -24,4 +24,5 @@ urlpatterns=[
     path('api/v1/schemes/<uuid:pk>/',api.Detail.as_view()),
     path('api/v1/saved/',api.Catalogue.as_view(),{'saved_only':True}),
     path('api/v1/bookmarks/<uuid:pk>/',api.Save.as_view()),
+    path('api/v1/eligibility/',api.EligibilityView.as_view()),
 ]
